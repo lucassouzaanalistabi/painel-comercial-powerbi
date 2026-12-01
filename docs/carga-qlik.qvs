@@ -1,0 +1,75 @@
+// ============================================================================
+// Distribuidora Modelo · carga no Qlik Sense (mesma base do Power BI e do site)
+// Suba os CSV da pasta dados/ numa conexão de pasta (ex.: lib://DataFiles/).
+// ============================================================================
+SET ThousandSep='.';
+SET DecimalSep=',';
+SET MoneyThousandSep='.';
+SET MoneyDecimalSep=',';
+SET MoneyFormat='R$ #.##0,00;-R$ #.##0,00';
+SET DateFormat='DD/MM/YYYY';
+SET MonthNames='jan;fev;mar;abr;mai;jun;jul;ago;set;out;nov;dez';
+
+LET vArq = 'lib://DataFiles/';
+
+Vendas:
+LOAD
+    IdPedido,
+    Date(Date#(Data, 'YYYY-MM-DD'))      AS Data,
+    IdCliente,
+    IdVendedor,
+    IdProduto,
+    Quantidade,
+    Num#(PrecoTabela, '#.##', '.')       AS PrecoTabela,
+    Num#(Desconto, '#.##', '.')          AS Desconto,
+    Num#(Receita, '#.##', '.')           AS Receita,
+    Num#(Custo, '#.##', '.')             AS Custo
+FROM [$(vArq)fVendas.csv] (txt, utf8, embedded labels, delimiter is ',', msq);
+
+Produtos:
+LOAD IdProduto, Produto, Categoria
+FROM [$(vArq)dProduto.csv] (txt, utf8, embedded labels, delimiter is ',', msq);
+
+Clientes:
+LOAD IdCliente, Cliente, Segmento, Cidade, UF, Regiao
+FROM [$(vArq)dCliente.csv] (txt, utf8, embedded labels, delimiter is ',', msq);
+
+Vendedores:
+LOAD IdVendedor, Vendedor
+FROM [$(vArq)dVendedor.csv] (txt, utf8, embedded labels, delimiter is ',', msq);
+
+// Meta por mês x região x categoria: chave composta para não gerar chave sintética
+Metas:
+LOAD
+    MonthStart(Date#(Mes, 'YYYY-MM-DD')) & '|' & Regiao & '|' & Categoria AS %ChaveMeta,
+    Meta
+FROM [$(vArq)fMetas.csv] (txt, utf8, embedded labels, delimiter is ',', msq);
+
+// leva a chave para a fato
+LEFT JOIN (Vendas)
+LOAD IdCliente, Regiao AS _Regiao RESIDENT Clientes;
+LEFT JOIN (Vendas)
+LOAD IdProduto, Categoria AS _Categoria RESIDENT Produtos;
+
+VendasFinal:
+LOAD *, MonthStart(Data) & '|' & _Regiao & '|' & _Categoria AS %ChaveMeta RESIDENT Vendas;
+DROP TABLE Vendas;
+DROP FIELDS _Regiao, _Categoria;
+RENAME TABLE VendasFinal TO Vendas;
+
+// calendário
+Calendario:
+LOAD DISTINCT
+    Data,
+    Year(Data)                                  AS Ano,
+    Month(Data)                                 AS Mês,
+    Date(MonthStart(Data), 'MMM/YY')            AS AnoMês,
+    If(Data >= MakeDate(2025, 12, 1), 'Últimos 12 meses', '12 meses anteriores') AS Período
+RESIDENT Vendas;
+
+// Itens mestres sugeridos (medidas):
+//   Faturamento      Sum(Receita)
+//   Margem bruta %   1 - Sum(Custo) / Sum(Receita)
+//   Meta             Sum({<IdProduto=>} Meta)      // a meta não é por produto
+//   % da meta        Sum(Receita) / Sum({<IdProduto=>} Meta)
+//   vs. ano anterior Sum({<Período={'Últimos 12 meses'}>} Receita) / Sum({<Período={'12 meses anteriores'}>} Receita) - 1

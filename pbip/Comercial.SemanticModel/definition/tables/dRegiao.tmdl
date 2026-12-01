@@ -1,0 +1,12 @@
+table dRegiao
+
+	column Regiao
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: [Regiao]
+
+	partition dRegiao = calculated
+		mode: import
+		source = SELECTCOLUMNS ( DISTINCT ( dCliente[Regiao] ), "Regiao", dCliente[Regiao] )
+

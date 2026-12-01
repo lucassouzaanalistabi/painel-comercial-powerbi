@@ -1,0 +1,21 @@
+﻿IdProduto,Produto,Categoria,PrecoTabela
+1,Refrigerante 2 L,Bebidas,8.90
+2,"Água mineral 1,5 L",Bebidas,3.20
+3,Suco integral 1 L,Bebidas,11.50
+4,Energético 473 ml,Bebidas,9.90
+5,Arroz tipo 1 5 kg,Mercearia,27.90
+6,Feijão carioca 1 kg,Mercearia,8.40
+7,Café torrado 500 g,Mercearia,19.90
+8,Azeite extravirgem 500 ml,Mercearia,39.90
+9,Detergente 500 ml,Limpeza,2.60
+10,"Sabão em pó 1,6 kg",Limpeza,21.90
+11,Desinfetante 2 L,Limpeza,9.80
+12,Amaciante 2 L,Limpeza,16.50
+13,Sabonete 85 g,Higiene,2.90
+14,Shampoo 350 ml,Higiene,17.90
+15,Creme dental 90 g,Higiene,5.40
+16,Papel higiênico 12 un,Higiene,21.50
+17,Queijo muçarela kg,Frios,42.90
+18,Presunto cozido kg,Frios,34.90
+19,Iogurte natural 1 kg,Frios,12.90
+20,Manteiga 200 g,Frios,14.90

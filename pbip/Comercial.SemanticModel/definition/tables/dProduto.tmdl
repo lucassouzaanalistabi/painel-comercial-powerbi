@@ -1,0 +1,35 @@
+table dProduto
+
+	column IdProduto
+		dataType: int64
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: IdProduto
+
+	column Produto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Produto
+
+	column Categoria
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column PrecoTabela
+		dataType: decimal
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: PrecoTabela
+
+	partition dProduto = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaDados & "base-distribuidora-modelo.xlsx"), null, true),
+				    Tabela = Fonte{[Item="dProduto",Kind="Table"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"IdProduto", Int64.Type}, {"Produto", type text}, {"Categoria", type text}, {"PrecoTabela", Currency.Type}})
+				in
+				    Tipos
+

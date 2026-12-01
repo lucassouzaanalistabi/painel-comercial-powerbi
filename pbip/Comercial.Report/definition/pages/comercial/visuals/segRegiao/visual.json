@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "segRegiao",
+  "position": { "x": 1056, "y": 14, "z": 2000, "width": 200, "height": 36, "tabOrder": 2000 },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dRegiao" } }, "Property": "Regiao" } },
+              "queryRef": "dRegiao.Regiao",
+              "nativeQueryRef": "Regiao",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [ { "properties": { "mode": { "expr": { "Literal": { "Value": "'Dropdown'" } } } } } ],
+      "header": [ { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } } ],
+      "items": [
+        {
+          "properties": {
+            "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#EAF1F6'" } } } } },
+            "background": { "solid": { "color": { "expr": { "Literal": { "Value": "'#0E1D2B'" } } } } },
+            "textSize": { "expr": { "Literal": { "Value": "10D" } } }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [ { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } } ],
+      "padding": [ { "properties": { "top": { "expr": { "Literal": { "Value": "2D" } } }, "bottom": { "expr": { "Literal": { "Value": "2D" } } } } } ]
+    }
+  }
+}

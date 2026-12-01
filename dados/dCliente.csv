@@ -1,0 +1,181 @@
+﻿IdCliente,Cliente,Segmento,Cidade,UF,Regiao
+1,Mercado 001,Mercado,Salvador,BA,Nordeste
+2,Mercado 002,Mercado,Campinas,SP,Sudeste
+3,Mercado 003,Mercado,Goiânia,GO,Centro-Oeste
+4,Mercado 004,Mercado,São Paulo,SP,Sudeste
+5,Padaria 001,Padaria,São Luís,MA,Nordeste
+6,Mercado 005,Mercado,Vitória,ES,Sudeste
+7,Mercado 006,Mercado,Cuiabá,MT,Centro-Oeste
+8,Mercado 007,Mercado,Campinas,SP,Sudeste
+9,Restaurante 001,Restaurante,Campo Grande,MS,Centro-Oeste
+10,Mercado 008,Mercado,Palmas,TO,Norte
+11,Mercado 009,Mercado,São Luís,MA,Nordeste
+12,Mercado 010,Mercado,Florianópolis,SC,Sul
+13,Mercado 011,Mercado,Vitória,ES,Sudeste
+14,Conveniência 001,Conveniência,Recife,PE,Nordeste
+15,Mercado 012,Mercado,Fortaleza,CE,Nordeste
+16,Mercado 013,Mercado,Cuiabá,MT,Centro-Oeste
+17,Conveniência 002,Conveniência,Rio de Janeiro,RJ,Sudeste
+18,Padaria 002,Padaria,Brasília,DF,Centro-Oeste
+19,Padaria 003,Padaria,Fortaleza,CE,Nordeste
+20,Restaurante 002,Restaurante,Curitiba,PR,Sul
+21,Mercado 014,Mercado,Campinas,SP,Sudeste
+22,Mercado 015,Mercado,São Paulo,SP,Sudeste
+23,Mercado 016,Mercado,Belo Horizonte,MG,Sudeste
+24,Mercado 017,Mercado,São Paulo,SP,Sudeste
+25,Padaria 004,Padaria,Salvador,BA,Nordeste
+26,Mercado 018,Mercado,Belo Horizonte,MG,Sudeste
+27,Padaria 005,Padaria,Porto Alegre,RS,Sul
+28,Mercado 019,Mercado,Cuiabá,MT,Centro-Oeste
+29,Padaria 006,Padaria,Salvador,BA,Nordeste
+30,Restaurante 003,Restaurante,Belo Horizonte,MG,Sudeste
+31,Mercado 020,Mercado,Vitória,ES,Sudeste
+32,Mercado 021,Mercado,Manaus,AM,Norte
+33,Restaurante 004,Restaurante,Vitória,ES,Sudeste
+34,Padaria 007,Padaria,Vitória,ES,Sudeste
+35,Padaria 008,Padaria,Cuiabá,MT,Centro-Oeste
+36,Restaurante 005,Restaurante,Curitiba,PR,Sul
+37,Mercado 022,Mercado,Campinas,SP,Sudeste
+38,Conveniência 003,Conveniência,Rio de Janeiro,RJ,Sudeste
+39,Padaria 009,Padaria,Vitória,ES,Sudeste
+40,Mercado 023,Mercado,Palmas,TO,Norte
+41,Mercado 024,Mercado,Campinas,SP,Sudeste
+42,Padaria 010,Padaria,Campinas,SP,Sudeste
+43,Mercado 025,Mercado,Curitiba,PR,Sul
+44,Padaria 011,Padaria,Fortaleza,CE,Nordeste
+45,Conveniência 004,Conveniência,Florianópolis,SC,Sul
+46,Restaurante 006,Restaurante,Londrina,PR,Sul
+47,Mercado 026,Mercado,Porto Alegre,RS,Sul
+48,Padaria 012,Padaria,Salvador,BA,Nordeste
+49,Mercado 027,Mercado,São Luís,MA,Nordeste
+50,Mercado 028,Mercado,Campo Grande,MS,Centro-Oeste
+51,Padaria 013,Padaria,Salvador,BA,Nordeste
+52,Mercado 029,Mercado,São Paulo,SP,Sudeste
+53,Padaria 014,Padaria,Curitiba,PR,Sul
+54,Restaurante 007,Restaurante,Curitiba,PR,Sul
+55,Mercado 030,Mercado,Cuiabá,MT,Centro-Oeste
+56,Restaurante 008,Restaurante,Recife,PE,Nordeste
+57,Mercado 031,Mercado,Belém,PA,Norte
+58,Padaria 015,Padaria,Vitória,ES,Sudeste
+59,Conveniência 005,Conveniência,Belo Horizonte,MG,Sudeste
+60,Padaria 016,Padaria,São Paulo,SP,Sudeste
+61,Mercado 032,Mercado,Vitória,ES,Sudeste
+62,Mercado 033,Mercado,Vitória,ES,Sudeste
+63,Padaria 017,Padaria,Florianópolis,SC,Sul
+64,Padaria 018,Padaria,Campo Grande,MS,Centro-Oeste
+65,Mercado 034,Mercado,Londrina,PR,Sul
+66,Mercado 035,Mercado,Belo Horizonte,MG,Sudeste
+67,Mercado 036,Mercado,Londrina,PR,Sul
+68,Mercado 037,Mercado,Goiânia,GO,Centro-Oeste
+69,Restaurante 009,Restaurante,Belo Horizonte,MG,Sudeste
+70,Mercado 038,Mercado,Londrina,PR,Sul
+71,Mercado 039,Mercado,Recife,PE,Nordeste
+72,Restaurante 010,Restaurante,Fortaleza,CE,Nordeste
+73,Mercado 040,Mercado,São Paulo,SP,Sudeste
+74,Mercado 041,Mercado,Porto Alegre,RS,Sul
+75,Padaria 019,Padaria,São Luís,MA,Nordeste
+76,Restaurante 011,Restaurante,Curitiba,PR,Sul
+77,Mercado 042,Mercado,Porto Alegre,RS,Sul
+78,Restaurante 012,Restaurante,Florianópolis,SC,Sul
+79,Mercado 043,Mercado,Rio de Janeiro,RJ,Sudeste
+80,Mercado 044,Mercado,Campinas,SP,Sudeste
+81,Mercado 045,Mercado,Campinas,SP,Sudeste
+82,Mercado 046,Mercado,São Paulo,SP,Sudeste
+83,Padaria 020,Padaria,Belo Horizonte,MG,Sudeste
+84,Padaria 021,Padaria,Recife,PE,Nordeste
+85,Mercado 047,Mercado,Rio de Janeiro,RJ,Sudeste
+86,Mercado 048,Mercado,Campinas,SP,Sudeste
+87,Mercado 049,Mercado,Florianópolis,SC,Sul
+88,Mercado 050,Mercado,Rio de Janeiro,RJ,Sudeste
+89,Restaurante 013,Restaurante,Salvador,BA,Nordeste
+90,Mercado 051,Mercado,Londrina,PR,Sul
+91,Mercado 052,Mercado,Belo Horizonte,MG,Sudeste
+92,Restaurante 014,Restaurante,Belo Horizonte,MG,Sudeste
+93,Mercado 053,Mercado,Campinas,SP,Sudeste
+94,Restaurante 015,Restaurante,Campinas,SP,Sudeste
+95,Mercado 054,Mercado,Vitória,ES,Sudeste
+96,Restaurante 016,Restaurante,São Paulo,SP,Sudeste
+97,Padaria 022,Padaria,Porto Alegre,RS,Sul
+98,Restaurante 017,Restaurante,Campinas,SP,Sudeste
+99,Mercado 055,Mercado,São Luís,MA,Nordeste
+100,Mercado 056,Mercado,Curitiba,PR,Sul
+101,Restaurante 018,Restaurante,Florianópolis,SC,Sul
+102,Mercado 057,Mercado,Palmas,TO,Norte
+103,Mercado 058,Mercado,Recife,PE,Nordeste
+104,Mercado 059,Mercado,Salvador,BA,Nordeste
+105,Mercado 060,Mercado,Florianópolis,SC,Sul
+106,Mercado 061,Mercado,Fortaleza,CE,Nordeste
+107,Padaria 023,Padaria,Manaus,AM,Norte
+108,Mercado 062,Mercado,São Paulo,SP,Sudeste
+109,Mercado 063,Mercado,Campinas,SP,Sudeste
+110,Restaurante 019,Restaurante,Rio de Janeiro,RJ,Sudeste
+111,Mercado 064,Mercado,Vitória,ES,Sudeste
+112,Restaurante 020,Restaurante,São Paulo,SP,Sudeste
+113,Restaurante 021,Restaurante,Campo Grande,MS,Centro-Oeste
+114,Mercado 065,Mercado,São Luís,MA,Nordeste
+115,Restaurante 022,Restaurante,Vitória,ES,Sudeste
+116,Padaria 024,Padaria,Belo Horizonte,MG,Sudeste
+117,Mercado 066,Mercado,São Paulo,SP,Sudeste
+118,Padaria 025,Padaria,Londrina,PR,Sul
+119,Padaria 026,Padaria,Fortaleza,CE,Nordeste
+120,Padaria 027,Padaria,Londrina,PR,Sul
+121,Padaria 028,Padaria,Vitória,ES,Sudeste
+122,Mercado 067,Mercado,São Paulo,SP,Sudeste
+123,Padaria 029,Padaria,Brasília,DF,Centro-Oeste
+124,Mercado 068,Mercado,Salvador,BA,Nordeste
+125,Mercado 069,Mercado,Vitória,ES,Sudeste
+126,Padaria 030,Padaria,Curitiba,PR,Sul
+127,Padaria 031,Padaria,Porto Alegre,RS,Sul
+128,Restaurante 023,Restaurante,Manaus,AM,Norte
+129,Restaurante 024,Restaurante,Belém,PA,Norte
+130,Mercado 070,Mercado,Palmas,TO,Norte
+131,Mercado 071,Mercado,Recife,PE,Nordeste
+132,Restaurante 025,Restaurante,Belo Horizonte,MG,Sudeste
+133,Mercado 072,Mercado,Rio de Janeiro,RJ,Sudeste
+134,Restaurante 026,Restaurante,Curitiba,PR,Sul
+135,Conveniência 006,Conveniência,Salvador,BA,Nordeste
+136,Conveniência 007,Conveniência,Curitiba,PR,Sul
+137,Mercado 073,Mercado,Belém,PA,Norte
+138,Padaria 032,Padaria,Porto Alegre,RS,Sul
+139,Mercado 074,Mercado,Rio de Janeiro,RJ,Sudeste
+140,Mercado 075,Mercado,Rio de Janeiro,RJ,Sudeste
+141,Conveniência 008,Conveniência,Campinas,SP,Sudeste
+142,Padaria 033,Padaria,Belém,PA,Norte
+143,Restaurante 027,Restaurante,Salvador,BA,Nordeste
+144,Padaria 034,Padaria,Recife,PE,Nordeste
+145,Restaurante 028,Restaurante,Campinas,SP,Sudeste
+146,Restaurante 029,Restaurante,Vitória,ES,Sudeste
+147,Mercado 076,Mercado,Londrina,PR,Sul
+148,Mercado 077,Mercado,São Paulo,SP,Sudeste
+149,Restaurante 030,Restaurante,Rio de Janeiro,RJ,Sudeste
+150,Restaurante 031,Restaurante,Cuiabá,MT,Centro-Oeste
+151,Mercado 078,Mercado,Campo Grande,MS,Centro-Oeste
+152,Mercado 079,Mercado,Campinas,SP,Sudeste
+153,Restaurante 032,Restaurante,Manaus,AM,Norte
+154,Mercado 080,Mercado,Fortaleza,CE,Nordeste
+155,Mercado 081,Mercado,Vitória,ES,Sudeste
+156,Mercado 082,Mercado,Curitiba,PR,Sul
+157,Restaurante 033,Restaurante,São Paulo,SP,Sudeste
+158,Mercado 083,Mercado,Belo Horizonte,MG,Sudeste
+159,Mercado 084,Mercado,Manaus,AM,Norte
+160,Padaria 035,Padaria,Rio de Janeiro,RJ,Sudeste
+161,Mercado 085,Mercado,Goiânia,GO,Centro-Oeste
+162,Mercado 086,Mercado,Salvador,BA,Nordeste
+163,Mercado 087,Mercado,São Luís,MA,Nordeste
+164,Mercado 088,Mercado,Recife,PE,Nordeste
+165,Mercado 089,Mercado,São Paulo,SP,Sudeste
+166,Mercado 090,Mercado,Recife,PE,Nordeste
+167,Mercado 091,Mercado,Vitória,ES,Sudeste
+168,Mercado 092,Mercado,Brasília,DF,Centro-Oeste
+169,Mercado 093,Mercado,Rio de Janeiro,RJ,Sudeste
+170,Restaurante 034,Restaurante,Florianópolis,SC,Sul
+171,Padaria 036,Padaria,São Paulo,SP,Sudeste
+172,Padaria 037,Padaria,Recife,PE,Nordeste
+173,Conveniência 009,Conveniência,Belo Horizonte,MG,Sudeste
+174,Padaria 038,Padaria,Fortaleza,CE,Nordeste
+175,Padaria 039,Padaria,São Paulo,SP,Sudeste
+176,Mercado 094,Mercado,Recife,PE,Nordeste
+177,Mercado 095,Mercado,Rio de Janeiro,RJ,Sudeste
+178,Mercado 096,Mercado,Brasília,DF,Centro-Oeste
+179,Mercado 097,Mercado,Salvador,BA,Nordeste
+180,Padaria 040,Padaria,Vitória,ES,Sudeste

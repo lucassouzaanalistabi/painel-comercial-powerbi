@@ -1,0 +1,24 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["PastaDados","fVendas","dProduto","dCliente","dVendedor","fMetas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fVendas
+ref table dProduto
+ref table dCliente
+ref table dVendedor
+ref table fMetas
+ref table dCalendario
+ref table dRegiao
+ref table dCategoria
+ref table _Medidas
+

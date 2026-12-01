@@ -1,0 +1,36 @@
+relationship rel_fVendas_Data
+	fromColumn: fVendas.Data
+	toColumn: dCalendario.Data
+
+relationship rel_fMetas_Mes
+	fromColumn: fMetas.Mes
+	toColumn: dCalendario.Data
+
+relationship rel_fVendas_Produto
+	fromColumn: fVendas.IdProduto
+	toColumn: dProduto.IdProduto
+
+relationship rel_fVendas_Cliente
+	fromColumn: fVendas.IdCliente
+	toColumn: dCliente.IdCliente
+
+relationship rel_fVendas_Vendedor
+	fromColumn: fVendas.IdVendedor
+	toColumn: dVendedor.IdVendedor
+
+relationship rel_dCliente_Regiao
+	fromColumn: dCliente.Regiao
+	toColumn: dRegiao.Regiao
+
+relationship rel_fMetas_Regiao
+	fromColumn: fMetas.Regiao
+	toColumn: dRegiao.Regiao
+
+relationship rel_dProduto_Categoria
+	fromColumn: dProduto.Categoria
+	toColumn: dCategoria.Categoria
+
+relationship rel_fMetas_Categoria
+	fromColumn: fMetas.Categoria
+	toColumn: dCategoria.Categoria
+

@@ -1,0 +1,12 @@
+table dCategoria
+
+	column Categoria
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: [Categoria]
+
+	partition dCategoria = calculated
+		mode: import
+		source = SELECTCOLUMNS ( DISTINCT ( dProduto[Categoria] ), "Categoria", dProduto[Categoria] )
+

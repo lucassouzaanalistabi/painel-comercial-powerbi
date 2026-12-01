@@ -1,0 +1,29 @@
+{
+  "name": "Infolytics Escuro",
+  "dataColors": ["#4F70FF", "#16A6B5", "#E07A4F", "#A374FF", "#DE5F86", "#3CE3F0", "#2EE6A6", "#7EA2FF"],
+  "background": "#0E1D2B", "foreground": "#EAF1F6", "tableAccent": "#3CE3F0",
+  "good": "#2EE6A6", "neutral": "#FFB36B", "bad": "#FF5C7A",
+  "maximum": "#3CE3F0", "center": "#2F5BFF", "minimum": "#13263A",
+  "textClasses": {
+    "callout": { "fontSize": 26, "fontFace": "Segoe UI Semibold", "color": "#EAF1F6" },
+    "title": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#EAF1F6" },
+    "header": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#EAF1F6" },
+    "label": { "fontSize": 10, "fontFace": "Segoe UI", "color": "#A9BBC8" }
+  },
+  "visualStyles": {
+    "*": { "*": {
+      "background": [{ "show": true, "color": { "solid": { "color": "#0E1D2B" } }, "transparency": 0 }],
+      "border": [{ "show": true, "color": { "solid": { "color": "#1F3344" } }, "radius": 14 }],
+      "dropShadow": [{ "show": false }],
+      "title": [{ "show": true, "fontColor": { "solid": { "color": "#EAF1F6" } }, "fontSize": 12 }],
+      "visualHeader": [{ "background": { "solid": { "color": "#0E1D2B" } }, "foreground": { "solid": { "color": "#A9BBC8" } }, "transparency": 0 }],
+      "categoryAxis": [{ "labelColor": { "solid": { "color": "#6D8496" } }, "showAxisTitle": false }],
+      "valueAxis": [{ "labelColor": { "solid": { "color": "#6D8496" } }, "gridlineColor": { "solid": { "color": "#1C2E3E" } }, "showAxisTitle": false }],
+      "legend": [{ "labelColor": { "solid": { "color": "#A9BBC8" } } }]
+    } },
+    "page": { "*": {
+      "background": [{ "color": { "solid": { "color": "#03080D" } }, "transparency": 0 }],
+      "outspace": [{ "color": { "solid": { "color": "#03080D" } }, "transparency": 0 }]
+    } }
+  }
+}

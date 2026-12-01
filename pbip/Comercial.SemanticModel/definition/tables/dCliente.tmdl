@@ -1,0 +1,44 @@
+table dCliente
+
+	column IdCliente
+		dataType: int64
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: IdCliente
+
+	column Cliente
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Cliente
+
+	column Segmento
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Segmento
+
+	column Cidade
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Cidade
+
+	column UF
+		dataType: string
+		summarizeBy: none
+		sourceColumn: UF
+
+	column Regiao
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Regiao
+
+	partition dCliente = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaDados & "base-distribuidora-modelo.xlsx"), null, true),
+				    Tabela = Fonte{[Item="dCliente",Kind="Table"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"IdCliente", Int64.Type}, {"Cliente", type text}, {"Segmento", type text}, {"Cidade", type text}, {"UF", type text}, {"Regiao", type text}})
+				in
+				    Tipos
+

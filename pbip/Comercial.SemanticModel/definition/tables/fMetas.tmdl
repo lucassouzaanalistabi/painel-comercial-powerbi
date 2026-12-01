@@ -1,0 +1,34 @@
+table fMetas
+
+	column Mes
+		dataType: dateTime
+		formatString: mm/yyyy
+		summarizeBy: none
+		sourceColumn: Mes
+
+	column Regiao
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Regiao
+
+	column Categoria
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column Meta
+		dataType: decimal
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Meta
+
+	partition fMetas = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaDados & "base-distribuidora-modelo.xlsx"), null, true),
+				    Tabela = Fonte{[Item="fMetas",Kind="Table"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"Mes", type date}, {"Regiao", type text}, {"Categoria", type text}, {"Meta", Currency.Type}})
+				in
+				    Tipos
+

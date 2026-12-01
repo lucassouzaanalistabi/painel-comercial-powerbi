@@ -1,0 +1,10 @@
+{
+  "name": "Infolytics Escuro (só cores)",
+  "dataColors": ["#4F70FF", "#16A6B5", "#E07A4F", "#A374FF", "#DE5F86", "#3CE3F0", "#2EE6A6", "#7EA2FF"],
+  "background": "#0C1A27",
+  "foreground": "#EAF1F6",
+  "tableAccent": "#3CE3F0",
+  "good": "#2EE6A6",
+  "neutral": "#FFB36B",
+  "bad": "#FF5C7A"
+}

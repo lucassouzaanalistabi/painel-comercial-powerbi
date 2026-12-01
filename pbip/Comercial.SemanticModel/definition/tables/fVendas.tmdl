@@ -1,0 +1,72 @@
+table fVendas
+
+	column IdPedido
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: IdPedido
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: Data
+
+	column IdCliente
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: IdCliente
+
+	column IdVendedor
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: IdVendedor
+
+	column IdProduto
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: IdProduto
+
+	column Quantidade
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: Quantidade
+
+	column PrecoTabela
+		dataType: decimal
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: PrecoTabela
+
+	column Desconto
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: Desconto
+
+	column Receita
+		dataType: decimal
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Receita
+
+	column Custo
+		dataType: decimal
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: Custo
+
+	partition fVendas = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaDados & "base-distribuidora-modelo.xlsx"), null, true),
+				    Tabela = Fonte{[Item="fVendas",Kind="Table"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"IdPedido", Int64.Type}, {"Data", type date}, {"IdCliente", Int64.Type}, {"IdVendedor", Int64.Type}, {"IdProduto", Int64.Type}, {"Quantidade", Int64.Type}, {"PrecoTabela", Currency.Type}, {"Desconto", type number}, {"Receita", Currency.Type}, {"Custo", Currency.Type}})
+				in
+				    Tipos
+

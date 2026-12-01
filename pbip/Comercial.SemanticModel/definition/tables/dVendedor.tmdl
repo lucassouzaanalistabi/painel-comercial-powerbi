@@ -1,0 +1,29 @@
+table dVendedor
+
+	column IdVendedor
+		dataType: int64
+		isKey
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: IdVendedor
+
+	column Vendedor
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Vendedor
+
+	column RegiaoVendedor
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RegiaoVendedor
+
+	partition dVendedor = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaDados & "base-distribuidora-modelo.xlsx"), null, true),
+				    Tabela = Fonte{[Item="dVendedor",Kind="Table"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"IdVendedor", Int64.Type}, {"Vendedor", type text}, {"RegiaoVendedor", type text}})
+				in
+				    Tipos
+

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "graficoRegiao",
+  "position": { "x": 800, "y": 192, "z": 8000, "width": 456, "height": 260, "tabOrder": 8000 },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "dRegiao" } }, "Property": "Regiao" } },
+              "queryRef": "dRegiao.Regiao",
+              "nativeQueryRef": "Regiao",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Medidas" } }, "Property": "Faturamento" } },
+              "queryRef": "_Medidas.Faturamento",
+              "nativeQueryRef": "Faturamento"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Medidas" } }, "Property": "% Meta" } },
+              "queryRef": "_Medidas.% Meta",
+              "nativeQueryRef": "% Meta"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Medidas" } }, "Property": "Faturamento" } },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Medidas" } }, "Property": "Cor % Meta" } }
+                }
+              }
+            }
+          },
+          "selector": { "data": [ { "dataViewWildcard": { "matchingOption": 1 } } ] }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "labelDisplayUnits": { "expr": { "Literal": { "Value": "1000000D" } } },
+            "labelPrecision": { "expr": { "Literal": { "Value": "1L" } } },
+            "color": { "solid": { "color": { "expr": { "Literal": { "Value": "'#EAF1F6'" } } } } }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": { "expr": { "Literal": { "Value": "true" } } },
+            "text": { "expr": { "Literal": { "Value": "'Por região'" } } }
+          }
+        }
+      ]
+    }
+  }
+}

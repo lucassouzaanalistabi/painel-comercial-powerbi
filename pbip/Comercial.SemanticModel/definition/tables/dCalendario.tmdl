@@ -1,0 +1,53 @@
+table dCalendario
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: [Data]
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Ano]
+
+	column 'Mês nº'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Mês nº]
+
+	column 'Mês'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Mês]
+		sortByColumn: 'AnoMês'
+
+	column 'AnoMês'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [AnoMês]
+
+	column 'Período'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Período]
+
+	partition dCalendario = calculated
+		mode: import
+		source =
+				VAR _base = CALENDAR ( DATE ( 2024, 12, 1 ), DATE ( 2026, 11, 30 ) )
+				RETURN
+				    ADDCOLUMNS (
+				        SELECTCOLUMNS ( _base, "Data", [Date] ),
+				        "Ano", YEAR ( [Data] ),
+				        "Mês nº", MONTH ( [Data] ),
+				        "Mês", FORMAT ( [Data], "mmm/yy", "pt-BR" ),
+				        "AnoMês", YEAR ( [Data] ) * 100 + MONTH ( [Data] ),
+				        "Período", IF ( [Data] >= DATE ( 2025, 12, 1 ), "Últimos 12 meses", "12 meses anteriores" )
+				    )
+

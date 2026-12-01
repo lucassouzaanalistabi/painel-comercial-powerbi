@@ -1,0 +1,70 @@
+// ============================================================================
+// Distribuidora Modelo · tabelas auxiliares e medidas (Power BI)
+// Mesmas regras da demonstração do site: meta por mês x região x categoria.
+// ============================================================================
+
+// ---------------------------------------------------------------------------
+// 1) TABELAS AUXILIARES  (Modelagem > Nova tabela, uma por vez)
+// ---------------------------------------------------------------------------
+
+dCalendario =
+VAR _base = CALENDAR ( DATE ( 2024, 12, 1 ), DATE ( 2026, 11, 30 ) )
+RETURN
+    ADDCOLUMNS (
+        SELECTCOLUMNS ( _base, "Data", [Date] ),
+        "Ano", YEAR ( [Data] ),
+        "Mês nº", MONTH ( [Data] ),
+        "Mês", FORMAT ( [Data], "mmm/yy", "pt-BR" ),
+        "AnoMês", YEAR ( [Data] ) * 100 + MONTH ( [Data] ),
+        "Período", IF ( [Data] >= DATE ( 2025, 12, 1 ), "Últimos 12 meses", "12 meses anteriores" )
+    )
+// depois: selecione a tabela > Ferramentas de tabela > Marcar como tabela de datas > coluna Data
+// e na coluna Mês: Ferramentas de coluna > Classificar por coluna > AnoMês
+
+dRegiao = DISTINCT ( dCliente[Regiao] )
+
+dCategoria = DISTINCT ( dProduto[Categoria] )
+
+
+// ---------------------------------------------------------------------------
+// 2) MEDIDAS  (crie uma tabela vazia "_Medidas" com Inserir dados e coloque tudo nela)
+// ---------------------------------------------------------------------------
+
+Faturamento = SUM ( fVendas[Receita] )
+// formato: Moeda R$, 0 casas
+
+Custo = SUM ( fVendas[Custo] )
+
+Lucro Bruto = [Faturamento] - [Custo]
+
+Margem Bruta % = DIVIDE ( [Lucro Bruto], [Faturamento] )
+// formato: Porcentagem, 1 casa
+
+Pedidos = DISTINCTCOUNT ( fVendas[IdPedido] )
+
+Ticket Médio = DIVIDE ( [Faturamento], [Pedidos] )
+
+Clientes Positivados = DISTINCTCOUNT ( fVendas[IdCliente] )
+
+Faturamento AA =
+CALCULATE ( [Faturamento], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+
+Var % AA =
+DIVIDE ( [Faturamento] - [Faturamento AA], [Faturamento AA] )
+// formato: Porcentagem, 1 casa (formato personalizado: +0,0%;-0,0%;0,0%)
+
+Meta = SUM ( fMetas[Meta] )
+
+% Meta =
+IF ( ISFILTERED ( dProduto[Produto] ), BLANK (), DIVIDE ( [Faturamento], [Meta] ) )
+// a meta é por categoria: com produto filtrado, a medida fica em branco (igual ao site)
+
+Cor % Meta =
+VAR p = [% Meta]
+RETURN SWITCH ( TRUE (), ISBLANK ( p ), "#6D8496", p >= 1, "#2EE6A6", p >= 0.95, "#FFB36B", "#FF5C7A" )
+// use em Formatação condicional > Valor do campo, nas barras de região e no cartão de % Meta
+
+Rótulo Faturamento =
+VAR v = [Faturamento]
+RETURN IF ( v >= 1000000, FORMAT ( v / 1000000, "#,0.00" ) & " mi", FORMAT ( v / 1000, "#,0" ) & " mil" )
+// opcional: texto curto para títulos e dicas de ferramenta

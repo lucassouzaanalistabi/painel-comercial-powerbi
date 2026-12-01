@@ -1,0 +1,54 @@
+table _Medidas
+
+	measure Faturamento = SUM ( fVendas[Receita] )
+		formatString: \R\$ #,0
+
+	measure Custo = SUM ( fVendas[Custo] )
+		formatString: \R\$ #,0
+
+	measure 'Lucro Bruto' = [Faturamento] - [Custo]
+		formatString: \R\$ #,0
+
+	measure 'Margem Bruta %' = DIVIDE ( [Lucro Bruto], [Faturamento] )
+		formatString: 0.0%
+
+	measure Pedidos = DISTINCTCOUNT ( fVendas[IdPedido] )
+		formatString: #,0
+
+	measure 'Ticket Médio' = DIVIDE ( [Faturamento], [Pedidos] )
+		formatString: \R\$ #,0.00
+
+	measure 'Clientes Positivados' = DISTINCTCOUNT ( fVendas[IdCliente] )
+		formatString: #,0
+
+	measure 'Faturamento AA' = CALCULATE ( [Faturamento], SAMEPERIODLASTYEAR ( dCalendario[Data] ) )
+		formatString: \R\$ #,0
+
+	measure 'Var % AA' = DIVIDE ( [Faturamento] - [Faturamento AA], [Faturamento AA] )
+		formatString: +0.0%;-0.0%;0.0%
+
+	measure Meta = SUM ( fMetas[Meta] )
+		formatString: \R\$ #,0
+
+	measure '% Meta' = IF ( ISFILTERED ( dProduto[Produto] ), BLANK (), DIVIDE ( [Faturamento], [Meta] ) )
+		formatString: 0.0%
+
+	measure 'Cor % Meta' =
+			VAR p = [% Meta]
+			RETURN SWITCH ( TRUE (), ISBLANK ( p ), "#6D8496", p >= 1, "#2EE6A6", p >= 0.95, "#FFB36B", "#FF5C7A" )
+
+	measure 'Rótulo Faturamento' =
+			VAR v = [Faturamento]
+			RETURN IF ( v >= 1000000, FORMAT ( v / 1000000, "#,0.00" ) & " mi", FORMAT ( v / 1000, "#,0" ) & " mil" )
+
+	column Coluna
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Coluna]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Coluna", 0 )
+
